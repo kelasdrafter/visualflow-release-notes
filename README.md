@@ -11,12 +11,11 @@ Public release notes for VisualFlow for SketchUp.
 
 ## Publishing with GitHub Pages
 
-This repository (`kelasdrafter/visualflow-release-notes`, public) is the published copy. The plugin
-source stays in its own private repository.
+This public repository is the published copy. The plugin source stays in its own private repository.
 
 One-time setup: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch
-`main`, folder `/ (root)`, then **Save**. The page is then live at
-`https://kelasdrafter.github.io/visualflow-release-notes/`, with a link per version such as `#v2-1`.
+`main`, folder `/ (root)`, then **Save**. The live address is shown at the top of the Pages settings,
+with a link per version such as `#v2-1`.
 
 Optional: add a custom domain (for example `releases.example.com`) under **Settings → Pages → Custom domain**.
 
