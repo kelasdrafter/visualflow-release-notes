@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Release Notes — VisualFlow for SketchUp</title>
+  <meta name="description" content="Release notes for VisualFlow for SketchUp: new features, improvements, and bug fixes in every version.">
+  <link rel="icon" type="image/png" href="assets/visualflow.png">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --body: #3d3d3d;
+      --muted: #737373;
+      --line: #e8e8e8;
+      --code-bg: #f4f4f4;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0f0f;
+        --text: #f2f2f2;
+        --body: #c8c8c8;
+        --muted: #8a8a8a;
+        --line: #262626;
+        --code-bg: #1c1c1c;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--body);
+      font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; }
+    strong { color: var(--text); font-weight: 600; }
+    code {
+      font: 0.86em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--code-bg);
+      border-radius: 4px;
+      padding: 0.12em 0.4em;
+      color: var(--text);
+    }
+
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 32px; }
+
+    .topbar { border-bottom: 1px solid var(--line); }
+    .topbar .wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 60px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .topbar img { width: 24px; height: 24px; border-radius: 5px; }
+
+    .intro { padding: 72px 0 40px; }
+    .intro h1 {
+      margin: 0;
+      font-size: 40px;
+      line-height: 1.15;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+    .intro p { margin: 12px 0 0; font-size: 17px; color: var(--muted); max-width: 560px; }
+
+    .release {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 40px;
+      padding: 48px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 16px;
+    }
+    .meta { position: sticky; top: 24px; align-self: start; }
+    .meta h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0; }
+    .meta h2 a { color: var(--text); text-decoration: none; }
+    .meta h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .meta time { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+    .meta .latest { display: block; margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+    .content > :first-child { margin-top: 0; }
+    .content .lead {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.4;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .content h3 {
+      margin: 32px 0 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .content ul { margin: 0; padding-left: 18px; }
+    .content li { margin: 6px 0; padding-left: 2px; }
+    .content li::marker { color: var(--muted); }
+    .content p { margin: 0; }
+
+    .requirements {
+      border-top: 1px solid var(--line);
+      padding: 48px 0 24px;
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 40px;
+    }
+    .requirements h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--text); }
+    .requirements ul { margin: 0; padding-left: 18px; }
+    .requirements li { margin: 4px 0; }
+    .requirements li::marker { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 48px;
+    }
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 24px;
+      padding-bottom: 40px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 720px) {
+      .wrap { padding: 0 20px; }
+      .intro { padding: 44px 0 24px; }
+      .intro h1 { font-size: 30px; }
+      .release, .requirements { grid-template-columns: 1fr; gap: 14px; padding: 36px 0; }
+      .meta { position: static; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+      .meta time, .meta .latest { margin-top: 0; }
+      .content .lead { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <img src="assets/visualflow.png" alt="" width="24" height="24">
+      VisualFlow for SketchUp
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>Release Notes</h1>
+      <p>New features, improvements, and fixes in every version of VisualFlow for SketchUp.</p>
+    </section>
+
+    <!-- NEW RELEASE: copy one <article class="release"> block, place it above the previous one,
+         set its id, version, and date, and move <span class="latest"> to the new release. -->
+
+    <article class="release" id="v2-1">
+      <div class="meta">
+        <h2><a href="#v2-1">Version 2.1</a></h2>
+        <time datetime="2026-12-13">December 13, 2026</time>
+        <span class="latest">Latest release</span>
+      </div>
+      <div class="content">
+        <p class="lead">ModraUp support, SketchUp 2026 detection, and a fix for Import Image.</p>
+
+        <h3>Added</h3>
+        <ul>
+          <li><strong>ModraUp support.</strong> VisualFlow can now be installed and used in ModraUp, in addition to SketchUp.</li>
+          <li>The installer detects SketchUp and ModraUp at the same time. When both are present, VisualFlow can be installed into all of them in a single run.</li>
+          <li>The uninstaller lists every SketchUp and ModraUp installation that contains VisualFlow, so it can be removed from each app individually.</li>
+        </ul>
+
+        <h3>Changed</h3>
+        <ul>
+          <li>The installer detects SketchUp 2021 and every later version, including future SketchUp releases, without waiting for a new installer.</li>
+          <li>SketchUp installed in a custom folder (outside the default location) is now detected.</li>
+          <li>The installer and uninstaller ask you to close SketchUp and ModraUp before installing or removing VisualFlow, so plugin files are never replaced while in use.</li>
+        </ul>
+
+        <h3>Fixed</h3>
+        <ul>
+          <li><strong>Import Image:</strong> on some computers, the file picker kept reopening in an endless loop after choosing Import Image. The picker now opens exactly once. Extra clicks while it is open are ignored, and canceling no longer leaves an empty node behind.</li>
+          <li><strong>Installer:</strong> SketchUp 2026 was not detected and the message <code>No SketchUp installation was found</code> appeared even though SketchUp was installed. This was caused by the new folder layout in SketchUp 2026. The installer now recognizes both the old and the new layout.</li>
+        </ul>
+
+        <h3>Upgrading from 2.0</h3>
+        <p>Close SketchUp and ModraUp, then run <code>VisualFlow-v2.1-Setup.exe</code>. Your sign-in and settings from version 2.0 are kept.</p>
+      </div>
+    </article>
+
+    <article class="release" id="v2-0">
+      <div class="meta">
+        <h2><a href="#v2-0">Version 2.0</a></h2>
+        <time datetime="2026-12-12">December 12, 2026</time>
+      </div>
+      <div class="content">
+        <p class="lead">The first release of VisualFlow for SketchUp version 2.</p>
+
+        <h3>Added</h3>
+        <ul>
+          <li><strong>VisualFlow Studio.</strong> AI-powered architectural and interior visualization straight from the SketchUp viewport.</li>
+          <li>Node-based workflow: Scene, Scene Analyzer, Prompt, Fast Mode, Custom Prompt, Import Image, Color Correction, and Result.</li>
+          <li><strong>Gallery.</strong> Every render is saved to your project folder and can be reopened at any time.</li>
+          <li><strong>Upscale.</strong> 2x and 4x upscaling that runs locally on your computer's GPU.</li>
+          <li>VisualFlow account: sign in, Premium license, and balance top-up directly inside SketchUp.</li>
+          <li>Toolbar tools: <strong>Safe Frame</strong> for image ratio and field of view, <strong>Preview Mirror</strong> for reflections on glass, and <strong>Strip Light</strong> for LED strip paths with a glow effect.</li>
+          <li>Windows installer and uninstaller, plus automatic updates from inside the plugin.</li>
+        </ul>
+      </div>
+    </article>
+
+    <section class="requirements" aria-labelledby="req-title">
+      <h2 id="req-title">System requirements</h2>
+      <ul>
+        <li>Windows 10 or 11 (64-bit)</li>
+        <li>SketchUp 2021 or later, and/or ModraUp</li>
+        <li>An internet connection for AI rendering and sign-in</li>
+        <li>A GPU with Vulkan support for Upscale</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 KelasDrafter</span>
+      <a href="CHANGELOG.md">CHANGELOG.md</a>
+    </div>
+  </footer>
+</body>
+</html>
