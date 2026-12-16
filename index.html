@@ -162,11 +162,43 @@
     <!-- NEW RELEASE: copy one <article class="release"> block, place it above the previous one,
          set its id, version, and date, and move <span class="latest"> to the new release. -->
 
+    <article class="release" id="v2-2">
+      <div class="meta">
+        <h2><a href="#v2-2">Version 2.2</a></h2>
+        <time datetime="2026-12-16">December 16, 2026</time>
+        <span class="latest">Latest release</span>
+      </div>
+      <div class="content">
+        <p class="lead">Edit Image fixes: Regenerate now applies your brush marks and edit prompt. The uninstaller now signs you out and cleans up.</p>
+
+        <h3>Changed</h3>
+        <ul>
+          <li><strong>Edit Image:</strong> the Regenerate button on a Result now also applies an edit. Mark the area with the brush, write what should change, then click Regenerate. You do not need to close the edit panel or drag a new node first. The edited image replaces the image in that Result, and the brush marks and edit prompt are cleared once it is done.</li>
+          <li>When a Result has no brush marks or edit prompt, Regenerate works as before. If the Result came from an edit, Regenerate makes a new variation of that edit from the original image.</li>
+          <li>Generate Edit (drag from the output port) still creates a separate Result and keeps your brush marks, so you can compare several edits side by side.</li>
+          <li><strong>Uninstaller:</strong> removing VisualFlow now signs you out and frees this computer's license seat, so you can sign in on another computer right away. If the server cannot be reached, you are still signed out on this computer and the online session ends on its own when it expires.</li>
+          <li><strong>Uninstaller:</strong> downloaded updates, the upscale engine, and the uninstaller's own files are removed as well, so no VisualFlow files are left behind.</li>
+          <li><strong>Updates:</strong> the update window has a new, simpler design. After you click Update, a progress bar shows the download and installation, and a message tells you when it is done and that SketchUp needs to be reopened. This applies to updates after version 2.2.</li>
+          <li><strong>Gallery:</strong> the refresh button is smaller and spins once when you click it, instead of showing a loading spinner.</li>
+        </ul>
+
+        <h3>Fixed</h3>
+        <ul>
+          <li><strong>Edit Image:</strong> clicking Regenerate on an edited Result ignored the brush marks and the edit prompt, and simply repeated the original render. Regenerate now uses your current brush marks and prompt.</li>
+          <li><strong>Edit Image:</strong> when the source image changed while an edit was waiting in the queue, the brush marks could be applied to the new image instead of the one you marked. An edit now always uses the image that was shown when you clicked.</li>
+          <li><strong>Uninstaller:</strong> when VisualFlow had been removed through the SketchUp Extension Manager, the uninstaller only showed "not installed" and left your sign-in on the computer. It now signs you out and removes the leftover files. A new installation after such a removal no longer reuses the old sign-in, so you sign in again.</li>
+          <li><strong>Edit Image:</strong> the brush could be used on an image that was still generating, so the marks no longer matched the final image. The edit panel now stays locked until the image is finished.</li>
+        </ul>
+
+        <h3>Upgrading from 2.1</h3>
+        <p>Close SketchUp and ModraUp, then run <code>VisualFlow-v2.2-Setup.exe</code>, or update from inside the plugin. Your sign-in and settings are kept.</p>
+      </div>
+    </article>
+
     <article class="release" id="v2-1">
       <div class="meta">
         <h2><a href="#v2-1">Version 2.1</a></h2>
         <time datetime="2026-12-13">December 13, 2026</time>
-        <span class="latest">Latest release</span>
       </div>
       <div class="content">
         <p class="lead">ModraUp support, SketchUp 2026 detection, and a fix for Import Image.</p>
